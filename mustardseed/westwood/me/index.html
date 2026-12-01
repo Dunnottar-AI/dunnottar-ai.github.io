@@ -163,7 +163,7 @@ function note(sermon){var n=document.getElementById('olnote');if(n)n.remove();n=
  var x=document.createElement('button');x.type='button';x.className='sec';x.textContent='Close';x.style.cssText='margin-top:10px;font:600 16px system-ui;border:0;border-radius:999px;padding:8px 16px;background:#eef0ec;color:#262b28';x.onclick=function(){n.remove()};
  (n.querySelector('.olr')||n.querySelector('.ol')).appendChild(x);document.body.appendChild(n)}
 window.addEventListener('click',function(ev){if(navigator.onLine)return;var t=ev.target.closest&&ev.target.closest('a[href*="youtube.com/watch"],a[href*="youtu.be"],a[href*="youtube.com/embed"],button[data-c],#wvpl,#smpl,.wvpl,[data-yt],#ctxgo');if(!t)return;
- ev.preventDefault();ev.stopImmediatePropagation();var h=t.getAttribute('href')||'';note(t.id==='wvpl'||/\/latest\/?$/.test(P)||("LdCSni7Ae3I"&&h.indexOf("LdCSni7Ae3I")>=0))},true);
+ ev.preventDefault();ev.stopImmediatePropagation();var h=t.getAttribute('href')||'';note(t.id==='wvpl'||/\/latest\/?$/.test(P)||("5DVD79t2h-g"&&h.indexOf("5DVD79t2h-g")>=0))},true);
 // Latest sermon page: offer Listen up top when offline
 if(/\/latest\/?$/.test(P)&&!navigator.onLine){var m=document.querySelector('main')||document.body,h=m.querySelector('h1');var w=document.createElement('div');(h&&h.parentNode===m?h.nextSibling?m.insertBefore(w,h.nextSibling):m.appendChild(w):m.insertBefore(w,m.firstChild));OAListen.mount(w)}
 })();
@@ -190,5 +190,5 @@ document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.targe
  function iso(d){var t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);var y=t.getUTCFullYear(),w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);return y+'-W'+(w<10?'0':'')+w}
  try{var CID='westwood',wk=iso(new Date()),ck='ms-cohort:'+CID,pk='ms-ping:'+CID,co=localStorage.getItem(ck);if(!co){co=wk;localStorage.setItem(ck,co)}
   if(localStorage.getItem(pk)===wk||!navigator.onLine)return;
-  fetch(U+'/ping',{method:'POST',mode:'cors',credentials:'omit',keepalive:true,referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain'},body:JSON.stringify({church:CID,week:wk,cohort_week:co,app_version:'79'})}).then(function(r){if(r.ok)localStorage.setItem(pk,wk)}).catch(function(){})}catch(e){}})();
+  fetch(U+'/ping',{method:'POST',mode:'cors',credentials:'omit',keepalive:true,referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain'},body:JSON.stringify({church:CID,week:wk,cohort_week:co,app_version:'80'})}).then(function(r){if(r.ok)localStorage.setItem(pk,wk)}).catch(function(){})}catch(e){}})();
 </script></body></html>
