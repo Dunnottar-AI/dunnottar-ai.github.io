@@ -52,7 +52,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  try{Object.defineProperty(window,'onYouTubeIframeAPIReady',{configurable:true,get:function(){return cur},set:function(f){cur=wrap(f)}})}catch(e){}
  var t=setInterval(patch,100);setTimeout(function(){clearInterval(t)},20000)})();
 
-var B='/mustardseed/ridge',TABS=[["/mustardseed/ridge/", "Today", "M3 11l9-8 9 8v10h-6v-6H9v6H3z"], ["/mustardseed/ridge/sermons/", "Sermons", "M4 5h16v11H4zM8 20h8M12 16v4"], ["/mustardseed/ridge/clips/", "Clips", "M4 4h16v16H4zM10 8.5l6 3.5-6 3.5z"], ["/mustardseed/ridge/me/", "Notes", "M6 3h12a2 2 0 0 1 2 2v16l-7-3-7 3V5a2 2 0 0 1 2-2z"]],K='oa:'+B,P=location.pathname;
+var B='/mustardseed/ridge',TABS=[["/mustardseed/ridge/", "Today", "M3 11l9-8 9 8v10h-6v-6H9v6H3z"], ["/mustardseed/ridge/sermons/", "Sermons", "M4 5h16v11H4zM8 20h8M12 16v4"], ["/mustardseed/ridge/worship/", "Songs", "M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"], ["/mustardseed/ridge/clips/", "Clips", "M4 4h16v16H4zM10 8.5l6 3.5-6 3.5z"], ["/mustardseed/ridge/me/", "Notes", "M6 3h12a2 2 0 0 1 2 2v16l-7-3-7 3V5a2 2 0 0 1 2-2z"]],K='oa:'+B,P=location.pathname;
 function g(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}}
 function s(d){try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}}
 // one-time migration: 'leaves' -> 'steps' (daily done-map moves to 'done')
@@ -166,5 +166,5 @@ document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.targe
  function iso(d){var t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);var y=t.getUTCFullYear(),w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);return y+'-W'+(w<10?'0':'')+w}
  try{var CID='ridge',wk=iso(new Date()),ck='ms-cohort:'+CID,pk='ms-ping:'+CID,co=localStorage.getItem(ck);if(!co){co=wk;localStorage.setItem(ck,co)}
   if(localStorage.getItem(pk)===wk||!navigator.onLine)return;
-  fetch(U+'/ping',{method:'POST',mode:'cors',credentials:'omit',keepalive:true,referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain'},body:JSON.stringify({church:CID,week:wk,cohort_week:co,app_version:'1'})}).then(function(r){if(r.ok)localStorage.setItem(pk,wk)}).catch(function(){})}catch(e){}})();
+  fetch(U+'/ping',{method:'POST',mode:'cors',credentials:'omit',keepalive:true,referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain'},body:JSON.stringify({church:CID,week:wk,cohort_week:co,app_version:'2'})}).then(function(r){if(r.ok)localStorage.setItem(pk,wk)}).catch(function(){})}catch(e){}})();
 </script></body></html>
